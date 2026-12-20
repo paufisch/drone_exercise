@@ -1,0 +1,35 @@
+[project]
+name = "dronelab"
+version = "0.1.0"
+description = "Quadcopter running example for Numerics of ML: plug-in sensors, estimators and controllers on the Crazyflow simulator, with an interactive 3D window"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "crazyflow==0.4.0",
+    "glfw>=2.7",
+    "imageio[ffmpeg]>=2.34",
+    "matplotlib>=3.9",
+    "mujoco>=4.0",
+    "numpy>=2.0",
+    "pillow>=10.1",
+    "pyopengl>=3.1",
+    "scipy>=1.17",
+]
+
+[project.scripts]
+dronelab-fly = "dronelab.fly:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 112
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E741"]  # I for the identity matrix
+
+[tool.ruff.lint.per-file-ignores]
+"dronelab/__init__.py" = ["E402"]  # scipy's array API switch must be set before the imports
